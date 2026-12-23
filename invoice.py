@@ -186,8 +186,11 @@ def read_rows(path: Path) -> list[list]:
         from openpyxl import load_workbook
 
         try:
-            sheet = load_workbook(path, read_only=True, data_only=True).active
-            return [list(r) for r in sheet.iter_rows(values_only=True)]
+            book = load_workbook(path, read_only=True, data_only=True)
+            try:
+                return [list(r) for r in book.active.iter_rows(values_only=True)]
+            finally:
+                book.close()  # иначе в Windows таблица останется занятой
         except Exception as e:  # noqa: BLE001 openpyxl бросает что угодно на битом файле
             raise InvoiceError(f"{path.name} не открывается: {e}") from None
     data = path.read_bytes()

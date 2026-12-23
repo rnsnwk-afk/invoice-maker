@@ -49,6 +49,7 @@ class Table(unittest.TestCase):
         book.save(self.dir / "t.xlsx")
         inv = invoice.read_invoices(self.dir / "t.xlsx")[0]
         self.assertEqual((inv.number, inv.client_id, inv.total), ("7", "12345678901", D("20.02")))
+        (self.dir / "t.xlsx").rename(self.dir / "free.xlsx")  # в Windows занятый файл не переименовать
 
     def test_all_errors_at_once(self):
         with self.assertRaises(invoice.InvoiceError) as e:
